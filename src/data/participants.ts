@@ -7,12 +7,12 @@ export interface Participant {
 }
 
 export const participants: Participant[] = [
-  { name: 'Aninha' },
-  { name: 'Gio' },
-  { name: 'Guga' },
-  { name: 'Bellinha' },
-  { name: 'Julinha' },
-  { name: 'Karlinha' },
-  { name: 'Luquinhas' },
-  { name: 'Rafinha' },
+  { name: 'Aninha', photo: '/participantes/aninha.jpeg' },
+  { name: 'Gio', photo: '/participantes/gio.jpeg' },
+  { name: 'Guga', photo: '/participantes/guga.jpeg' },
+  { name: 'Bellinha', photo: '/participantes/bellinha.jpeg'},
+  { name: 'Julinha', photo: '/participantes/julinha.jpeg' },
+  { name: 'Karlinha', photo: '/participantes/karlinha.jpeg' },
+  { name: 'Luquinhas', photo: '/participantes/luquinhas.jpeg' },
+  { name: 'Rafinha', photo: '/participantes/rafinha.jpeg' },
 ];
