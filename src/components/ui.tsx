@@ -1,8 +1,10 @@
 import type { CSSProperties } from 'react';
-import { Popcorn, Banknote, Utensils, EyeOff, Skull, Crown, Star as StarFallback, type LucideIcon } from 'lucide-react';
+import { Popcorn, Banknote, Utensils, EyeOff, Skull, Crown, Pill, Smartphone, Sofa, Palette, Drama, Megaphone, Ghost, Clock, Beer, Bomb, Shuffle, Glasses, PartyPopper, Star as StarFallback, type LucideIcon } from 'lucide-react';
 
 const icons: Record<string, LucideIcon> = {
   popcorn: Popcorn, banknote: Banknote, utensils: Utensils, 'eye-off': EyeOff, skull: Skull, crown: Crown,
+  pill: Pill, smartphone: Smartphone, sofa: Sofa, palette: Palette, drama: Drama, megaphone: Megaphone, ghost: Ghost,
+  clock: Clock, beer: Beer, bomb: Bomb, shuffle: Shuffle, glasses: Glasses, 'party-popper': PartyPopper,
 };
 export const iconFor = (key?: string): LucideIcon => (key && icons[key]) || StarFallback;
 

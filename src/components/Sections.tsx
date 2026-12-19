@@ -36,7 +36,7 @@ export function Hero() {
         className="mx-auto block h-auto w-full max-w-5xl"
       />
       <div className="px-5 pb-12 pt-4 text-center">
-        <p className="mx-auto max-w-md text-lg font-bold">Oito amigos, vários votos e nenhuma piedade. Hora de descobrir quem levou cada título.</p>
+        <p className="mx-auto max-w-md text-lg font-bold">Oito amigos, vinte categorias e nenhuma piedade. Hora de descobrir quem levou cada título.</p>
         <a href="#categorias" className="mt-5 inline-flex -rotate-1 items-center gap-2 rounded-full bg-xmas px-7 py-3 font-display text-xl tracking-wide text-white shadow-[4px_4px_0_var(--color-pine)] transition-transform hover:rotate-1 hover:scale-105 active:scale-95">
           Conhecer as categorias <ChevronsDown className="size-5" />
         </a>
