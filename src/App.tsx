@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { categories } from './data/categories';
 import { buildEpisodes } from './lib/ranking';
 import { EpisodeView } from './components/Episode';
+import { Summary } from './components/Summary';
 import { CategoryIndex, Ceremony, Finale, Hero, Participants, ProgressHeader } from './components/Sections';
 
 const HDR = 56; // altura do cabeçalho fixo (px)
@@ -78,6 +79,7 @@ export default function App() {
           stageRef={(el) => { stages.current[i] = el; }}
         />
       ))}
+      <Summary eps={eps} />
       <Finale />
     </>
   );

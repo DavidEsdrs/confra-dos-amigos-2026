@@ -1,4 +1,5 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { participants } from '../data/participants';
 import { Popcorn, Banknote, Utensils, EyeOff, Skull, Crown, Pill, Smartphone, Sofa, Palette, Drama, Megaphone, Ghost, Clock, Beer, Bomb, Shuffle, Glasses, PartyPopper, Star as StarFallback, type LucideIcon } from 'lucide-react';
 
 const icons: Record<string, LucideIcon> = {
@@ -54,6 +55,37 @@ export function Burst() {
           />
         );
       })}
+    </div>
+  );
+}
+
+const byName = new Map(participants.map((p) => [p.name, p]));
+export const personOf = (name: string) => byName.get(name);
+
+export function Avatar({ name, className = 'size-10' }: { name: string; className?: string }) {
+  const p = byName.get(name);
+  const ring = `${className} shrink-0 rounded-full border-2 border-white shadow ring-1 ring-pine/30`;
+  return p?.photo ? (
+    <img src={p.photo} alt={name} title={name} loading="lazy" className={`${ring} object-cover`} style={{ objectPosition: p.focus }} />
+  ) : (
+    <span title={name} className={`${ring} grid place-items-center bg-grinch font-display text-white`}>{name[0]}</span>
+  );
+}
+
+/** Entrada suave quando o bloco aparece na tela (uma única vez). */
+export function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) return setOn(true);
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} style={{ transitionDelay: `${delay}ms` }} className={`transition-all duration-700 ${on ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'} ${className}`}>
+      {children}
     </div>
   );
 }

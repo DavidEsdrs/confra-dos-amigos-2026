@@ -38,3 +38,17 @@ export function buildEpisodes(cats: Category[]): Episode[] {
 
 export const fmtPct = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
 export const pad = (n: number) => String(n).padStart(2, '0');
+
+export interface Title { index: number; cat: Category; tie: boolean }
+
+/** Títulos (1º lugar) de cada participante, do que mais ganhou para o que menos ganhou. */
+export function titlesByPerson(eps: Episode[]) {
+  const map = new Map<string, Title[]>();
+  eps.forEach((e, index) => {
+    const g = e.groups[0];
+    g?.names.forEach((n) => map.set(n, [...(map.get(n) ?? []), { index, cat: e.cat, tie: g.names.length > 1 }]));
+  });
+  return [...map.entries()]
+    .map(([name, list]) => ({ name, list }))
+    .sort((a, b) => b.list.length - a.list.length || a.name.localeCompare(b.name));
+}

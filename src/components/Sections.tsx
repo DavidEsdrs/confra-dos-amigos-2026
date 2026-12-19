@@ -54,7 +54,7 @@ export function Participants() {
           <li key={p.name} className={`bg-paper p-2 pb-3 text-center shadow-[3px_4px_0_rgba(18,54,31,.25)] transition-transform hover:rotate-0 ${i % 2 ? 'rotate-2' : '-rotate-2'}`}>
             <div className={`grid aspect-square place-items-center overflow-hidden ${i % 2 ? 'bg-xmas' : 'bg-grinch'}`}>
               {p.photo ? (
-                <img src={p.photo} alt={p.name} className="size-full object-cover" loading="lazy" />
+                <img src={p.photo} alt={p.name} className="size-full object-cover" style={{ objectPosition: p.focus }} loading="lazy" />
               ) : (
                 <span className="font-display text-7xl text-white">{p.name[0]}</span>
               )}

@@ -102,7 +102,7 @@ export function EpisodeView({ index, total, ep, raw, max, secRef, stageRef }: Pr
             </li>
           ))}
         </ul>
-        <p className="mt-12 font-bold">{isLast ? 'Continue rolando para o encerramento.' : 'Continue rolando para descobrir a próxima categoria.'}</p>
+        <p className="mt-12 font-bold">{isLast ? 'Continue rolando para ver o resumo da cerimônia.' : 'Continue rolando para descobrir a próxima categoria.'}</p>
         <ChevronsDown className="size-8 text-xmas animate-[bob_1.6s_ease-in-out_infinite]" aria-hidden />
       </div>
     </section>
